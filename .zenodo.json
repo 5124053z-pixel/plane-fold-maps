@@ -1,0 +1,32 @@
+{
+  "title": "Polynomial maps of the plane whose Jacobian determinant is a coordinate function",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Maeda, Akihiro"
+    }
+  ],
+  "description": "<p>Paper (6 pages) and a verification script.</p><p>We study pairs p, q of polynomials in z, y over a field of characteristic zero whose Jacobian determinant is the coordinate function z. If p = zy + sum_{i=2}^k phi_i(zy) y^i and k is prime, a polynomial q exists if and only if phi_i = c_i h^i for constants c_i and one polynomial h; for k = 2, if and only if phi is a constant times a square. The family so obtained underlies the counterexamples to the Dixmier conjecture for the second Weyl algebra of doi:10.5281/zenodo.25402612. We also record how the plane Jacobian conjecture sits in this setting.</p><p>Not refereed; written proofs only, not formalized. Developed with the assistance of Claude (Anthropic).</p>",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "Jacobian conjecture",
+    "polynomial maps",
+    "fold maps",
+    "Dixmier conjecture"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25402612",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24897505",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "The paper is licensed under CC BY 4.0; the script under the MIT licence."
+}

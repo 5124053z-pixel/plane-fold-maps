@@ -1,0 +1,347 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\wt}{\operatorname{wt}}
+
+\title[Plane maps whose Jacobian is a coordinate function]{Polynomial maps of the plane whose
+Jacobian determinant is a coordinate function}
+\author{Akihiro Maeda}
+\email{5124053z@g.hit-u.ac.jp}
+\date{19 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $K$ be a field of characteristic zero. We study pairs $p,q\in K[z,y]$ whose Jacobian
+determinant is the coordinate function $z$. A family of such pairs, $p=zy+c(w)$ with
+$w=y\,h(zy)$, underlies the counterexamples to the Dixmier conjecture for the second Weyl algebra
+of \cite{M2} and polynomial symplectic maps of $\mathbb A^4$ that are not automorphisms. We show that this family is complete
+in the following class: if $p=zy+\sum_{i=2}^k\varphi_i(zy)\,y^i$ and $k$ is prime, then a
+polynomial $q$ with $\Jac(p,q)=z$ exists if and only if $\varphi_i=c_ih^i$ for constants $c_i$ and
+one polynomial $h$. For $k=2$: $\Jac(zy+y^2\varphi(zy),q)=z$ has a polynomial solution $q$ if
+and only if $\varphi$ is a constant times a square. We also record how the plane
+Jacobian conjecture sits in this setting: it is the statement about the pairs that are even in
+$z$; and after the change of coordinates $t=1/z$ the pairs of the family have Jacobian
+determinant $1$, with $p$ a polynomial and $q$ a polynomial plus the single term $1/t$.
+All proofs are written proofs; none is formalized.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Throughout, $K$ is a field of characteristic zero and, for $a,b\in K[z,z^{-1},y]$,
+\[
+  \{a,b\}=a_yb_z-a_zb_y .
+\]
+A \emph{fold map} is a pair $p,q\in K[z,y]$ with $\{p,q\}=z$. The map $(z,y)\mapsto(p,q)$ pulls the standard $2$-form of the target plane back to
+$z\,dy\wedge dz$, a closed $2$-form that vanishes transversally along the line $z=0$. The basic
+example is $(z,y)\mapsto(y,z^2/2)$.
+
+Put $s=zy$. For $h\in K[s]$ and $c\in K[w]$ with $c(0)=c'(0)=0$ let $g=sh$, $w=y\,h(s)$ and
+\begin{equation}\label{eq:family}
+  p=s+c(w),\qquad q=z+\int_0^{w}\frac{c'(\tau)}{\tau}\,g'\bigl(p-c(\tau)\bigr)\,d\tau .
+\end{equation}
+This is a fold map (Proposition~\ref{prop:family}). For $c=w^2$ it is the classical limit of the
+differential operators $P=W^2+\partial_z+\frac1{2z}$, $W=z^{-1}g(\partial_z)$, and $Q$ of
+\cite{M2}, which satisfy $[P,Q]=1$. For $c=w^2$ and $\deg g=d\ge2$ these operators give
+counterexamples to the Dixmier conjecture for the second Weyl algebra \cite{M2}; the first
+counterexample, due to Kiselev \cite{Kis}, is an instance with $d=2$. The case $c=w^3$, $g=s$ is the core
+of Long's symplectic map of $\mathbb A^4$ \cite{Long}; see \cite[Section~9]{M1}, where every fold
+map satisfying three conditions is lifted to a polynomial symplectic map of $\mathbb A^4$ that is
+not an automorphism.
+
+The question of this note is whether there are other fold maps. Since a fold map can be composed
+with any polynomial map of the target plane with Jacobian determinant $1$, a classification of all
+fold maps contains the plane Jacobian conjecture. We therefore restrict the shape of $p$.
+
+\begin{theorem}\label{thm:main}
+Let $k$ be a prime number and
+\[
+  p=s+\sum_{i=2}^{k}\varphi_i(s)\,y^i,\qquad s=zy,\quad \varphi_i\in K[s],\quad \varphi_k\ne0 .
+\]
+There is $q\in K[z,y]$ with $\{p,q\}=z$ if and only if there are a polynomial $h\in K[s]$ and
+constants $c_2,\dots,c_k\in K$ with $\varphi_i=c_ih^i$ for all $i$; that is, if and only if
+$p=s+c(y\,h(s))$ is a member of the family \eqref{eq:family}.
+\end{theorem}
+
+The shape of $p$ in the theorem is forced by a weaker hypothesis, see Lemma~\ref{lem:normal}:
+it is enough to assume $p\in K[y,zy]$ and $p(0,s)\notin K$, up to an affine change of $p$.
+
+\begin{corollary}\label{cor:k2}
+Let $\varphi\in K[s]$, $\varphi\ne0$. The equation $\{zy+y^2\varphi(zy),\,q\}=z$ has a solution
+$q\in K[z,y]$ if and only if $\varphi=c\,\psi^2$ with $c\in K$ and $\psi\in K[s]$.
+\end{corollary}
+
+In the operator setting of \cite{M2} the corollary says that the form $W^2$, a square, of the
+second term of $P$ is not a choice: at the classical level it is forced by the existence of $q$.
+
+\subsection*{Status}
+The proofs below are written proofs. They have not been formalized and have not been read by a
+specialist. Non-existence of $q$ was confirmed by exact linear algebra, for $q$ of bounded degree
+only, in the examples listed in Section~\ref{sec:checks}.
+
+\section{The family}
+
+\begin{proposition}\label{prop:family}
+Let $h\in K[s]$, $g=sh$, and $c\in K[w]$ with $c(0)=c'(0)=0$. Then the pair \eqref{eq:family} lies
+in $K[z,y]$ and is a fold map.
+\end{proposition}
+\begin{proof}
+Since $c'(\tau)/\tau$ is a polynomial, $q-z\in K[w,p]\subset K[z,y]$. If $h=0$, then $p=s$,
+$q=z$. Let $h\ne0$. In the coordinates $(s,w)$
+on the open set $zw\ne0$, where $h(s)\ne0$, one has $z=g(s)/w$ and $ds\wedge dz=-g(s)w^{-2}\,ds\wedge dw$. Since
+$p=s+c(w)$, the equation $dp\wedge dq=ds\wedge dz$ reads
+$\partial_wq-c'(w)\,\partial_sq=-g(s)/w^2$, that is, $\partial_wq=-g(p-c(w))/w^2$ along the level
+curves of $p$. The function
+\[
+  \frac{g(p-c(w))}{w}+\int_0^{w}\frac{c'(\tau)}{\tau}\,g'\bigl(p-c(\tau)\bigr)\,d\tau
+\]
+has this derivative with respect to $w$ at fixed $p$, and its first term is $z$. Finally
+$dp\wedge dq=ds\wedge dz=z\,dy\wedge dz$ is the equation $\{p,q\}=z$.
+\end{proof}
+
+\section{The normal form}
+
+The ring $K[z,y]$ is graded by $\wt z=1$, $\wt y=-1$. One has $\{s,b\}=\wt(b)\,b$ for homogeneous
+$b$, hence $\{\varphi(s),b\}=\wt(b)\,\varphi'(s)\,b$ for $\varphi\in K[s]$. The elements of weight
+$j\ge0$ are $z^jK[s]$, those of weight $-j\le0$ are $y^jK[s]$, and the subring of elements whose
+components have weight $\le0$ is $K[y,s]$.
+
+\begin{lemma}\label{lem:normal}
+Let $(p,q)$ be a fold map with $p\in K[y,s]$ and $p(0,s)\notin K$. Then there are
+$\alpha\in K^\times$, $\beta\in K$ such that, after replacing $(p,q)$ by $(\alpha^{-1}(p-\beta),\alpha q)$,
+\[
+  p\in s+y^2K[y,s],\qquad q\in z+K[y,s].
+\]
+Moreover, if $r\in K[z,y]$ and $\{p,r\}=0$, then $r\in K[p]$; so $q$ is determined by $p$ up to
+adding an element of $K[p]$.
+\end{lemma}
+\begin{proof}
+Write $p=\sum_{j\ge0}y^j\varphi_j(s)$ and $q=\sum_{m\le M}q_m$ with $q_m$ of weight $m$, $q_M\ne0$.
+The component of weight $M$ of $\{p,q\}$ is $\{\varphi_0(s),q_M\}=M\varphi_0'q_M$. If $M\le0$, then
+$\{p,q\}$ has no component of weight $1$. If $M\ge2$, then $M\varphi_0'q_M=0$, which is false. So
+$M=1$ and $\varphi_0'q_1=z$; since $q_1\in zK[s]$, $\varphi_0'=\alpha$ is a non-zero constant and
+$q_1=z/\alpha$. After the stated replacement $\varphi_0=s$ and $q_1=z$. The component of weight
+$0$ of $\{p,q\}$ is then $\{s,q_0\}+\{y\varphi_1(s),z\}=(s\varphi_1)'$, which must vanish, so
+$\varphi_1=0$.
+
+If $\{p,r\}=0$, the top component $r_M$ of $r$ satisfies $Mr_M=0$, so $M=0$ and $r_0=\rho(s)$.
+Then $r-\rho(p)$ commutes with $p$ and has top weight $<0$, which is impossible unless it is $0$.
+\end{proof}
+
+For $a,b\in K[s][y,y^{-1}]$, regarded as functions of $(y,s)$ through $z=s/y$, a direct
+computation gives $\{a,b\}=y\,(a_yb_s-a_sb_y)$. With partial derivatives taken in the coordinates $(y,s)$ and
+\[
+  D(f)=p_yf_s-p_sf_y
+\]
+the equation $\{p,q\}=z$ for $q=s/y+q_0$, $q_0\in K[y,s]$, becomes
+\begin{equation}\label{eq:D}
+  D(q)=\frac{s}{y^2}.
+\end{equation}
+
+\section{Proof of Theorem \ref{thm:main}}
+
+If $\varphi_i=c_ih^i$, then $p=s+c(w)$ with $w=yh(s)$ and $c=\sum c_iw^i$, and \eqref{eq:family}
+gives $q$. Conversely, assume that $q$ exists. By Lemma~\ref{lem:normal}, $q=s/y+q_0$ with
+$q_0\in K[y,s]$ and \eqref{eq:D} holds.
+
+We may assume that $K$ is algebraically closed. Indeed, if $\varphi_i=c_ih^i$ over an algebraic
+closure, we may take $h$ monic; then $h^k=\varphi_k/c_k$ is a monic polynomial over $K$, a monic
+$k$-th root of it is unique, so $h$ is fixed by the Galois group and lies in $K[s]$, and then
+$c_i\in K$.
+
+\subsection*{Step 1: expansion in $t=p^{1/k}$}
+Let $M_1=K(s)(\eta)$ with $\eta^k=\varphi_k$, and $L=M_1((y^{-1}))$, with $\partial_s$ extended to
+$M_1$ and to $L$ coefficientwise. In $L$ put
+\[
+  t=\eta\,y\Bigl(1+\sum_{i=2}^{k-1}\frac{\varphi_i}{\varphi_k}y^{i-k}+\frac{s}{\varphi_k}y^{-k}\Bigr)^{1/k},
+  \qquad t^k=p ,
+\]
+Then $L=M_1((t^{-1}))$ and $D(t)=0$. Writing
+$q=\sum_{i\le N}q_i\,t^i$ with $q_i\in M_1$, we get $D(q)=p_y\sum_iq_i'\,t^i$. The right-hand side
+of \eqref{eq:D} divided by $p_y$ has order $-k-1$ in $y$, hence in $t$. Therefore $q_i'=0$ for
+$i\ge-k$, that is, $q_i=a_i\in K$ for $i\ge-k$. Put
+\[
+  A=\sum_{-k\le i\le N}a_i\,t^i ,\qquad q\equiv A \bmod y^{-k-1}K(s)(\eta)[[y^{-1}]] .
+\]
+Since $q=s/y+q_0$ with $q_0$ a polynomial in $y$,
+\begin{equation}\label{eq:cond}
+  [y^{-1}]A=s,\qquad [y^{-j}]A=0\quad(2\le j\le k).
+\end{equation}
+If $a_i=0$ for all $i$ not divisible by $k$, then $A\in a_{-k}p^{-1}+K[p]$, and $[y^{-1}]A=0$
+because $p^{-1}$ has order $-k\le-2$ in $y$. This contradicts \eqref{eq:cond}. So
+\[
+  n=\max\{\,i:\ a_i\ne0,\ k\nmid i\,\}
+\]
+exists.
+
+\subsection*{Step 2: $\varphi_k$ is a $k$-th power}
+Since $k$ is prime and $K$ contains the $k$-th roots of unity, $[M_1:K(s)]$ is $1$ or $k$.
+If it is $k$, let $\sigma$ be the automorphism of $M_1$ over $K(s)$ with $\sigma(\eta)=\zeta\eta$,
+$\zeta$ a primitive $k$-th root of unity, extended to $L$ coefficientwise. Then
+$\sigma(t)=\zeta t$ and $\sigma(q)=q$, so $a_i\zeta^i=a_i$ for $i\ge-k$, hence $a_i=0$ unless
+$k\mid i$. This was excluded in Step 1. So $\varphi_k=h^k$ with $h\in K(s)$, and $h$ is a
+polynomial because $\varphi_k$ is.
+
+\subsection*{Step 3: the ratios $\varphi_i/h^i$ are constant}
+Put $w=yh$ and $e_i=\varphi_i/h^i\in K(s)$ for $2\le i\le k-1$. Then
+\[
+  p=w^k+\sum_{i=2}^{k-1}e_i\,w^i+s,\qquad
+  t=w\Bigl(1+\sum_{i=2}^{k-1}e_i\,w^{i-k}+s\,w^{-k}\Bigr)^{1/k},
+\]
+and \eqref{eq:cond} reads
+\begin{equation}\label{eq:condw}
+  [w^{-1}]A=sh,\qquad [w^{-j}]A=0\quad(2\le j\le k).
+\end{equation}
+Give $e_l$ the weight $k-l$ and $s$ the weight $k$. Then $[w^{-j}]\,t^i$ is a polynomial in the
+$e_l$ and $s$ with rational coefficients, homogeneous of weight $i+j$; it is $0$ if $i+j<0$ and
+$1$ if $i+j=0$.
+
+We first show $n\ge-1$. If $n\le-2$, take $j=-n\in\{2,\dots,k-1\}$. In $[w^{-j}]A$ the terms with
+$i<n$ vanish, the term $i=n$ gives $a_n$, and the terms with $i>n$ have $k\mid i$, $i\ge0$, so they
+are polynomials in $w$. Hence $a_n=0$, a contradiction.
+
+Suppose now that some $e_i$ is not constant. Then some $e_i$ has a pole at a point $x$ of
+$\mathbb P^1$. Let $\pi$ be a local parameter at $x$ and
+\[
+  \vartheta=\max_l\frac{\text{pole order of }e_l\text{ at }x}{k-l}>0 ,\qquad
+  S=\{\,l:\text{the maximum is attained at } l\,\},
+\]
+and let $\bar e_l\ne0$ be the coefficient of $\pi^{-\vartheta(k-l)}$ in $e_l$ for $l\in S$. The pole
+order of $s$ at $x$ is $0$ if $x$ is finite and $1$ if $x=\infty$; in the second case
+$\vartheta\ge1/(k-2)>1/k$. So in both cases the pole order of $s$ is strictly less than $\vartheta k$.
+Here the pole order of a function without pole at $x$ is taken to be $\le0$. Consequently a
+polynomial in the $e_l$ and $s$ that is homogeneous of weight $m>0$ has pole order
+at most $\vartheta m$ at $x$, and for $[w^{-j}]\,t^i$ with $i+j>0$ the coefficient of
+$\pi^{-\vartheta(i+j)}$ (read as $0$ if $\vartheta(i+j)$ is not an integer) is
+\[
+  [\omega^{-j}]\,R(\omega)^{i/k},\qquad R(\omega)=\omega^k+\sum_{l\in S}\bar e_l\,\omega^l\in K[\omega].
+\]
+Note that $\omega^2\mid R$ and $R\ne\omega^k$.
+
+Fix $j\in\{2,\dots,k\}$. In the relation $[w^{-j}]A=0$ of \eqref{eq:condw}, the terms with $i>n$
+are polynomials in $w$ (they have $k\mid i$ and $i\ge0$, because $n\ge-1>-k$) and do not
+contribute. The terms with $i<n$ have pole order at most $\vartheta(i+j)<\vartheta(n+j)$ at $x$ (or
+are constants, when $i+j\le0$), and $n+j>0$. Comparing coefficients of $\pi^{-\vartheta(n+j)}$ gives
+\[
+  [\omega^{-j}]\,R(\omega)^{n/k}=0\qquad(2\le j\le k).
+\]
+Thus, in $K((\omega^{-1}))$,
+\[
+  R^{n/k}=\frac{\Pi(\omega)}{\omega}+O(\omega^{-k-1}),\qquad \Pi\in K[\omega],\ \Pi\ne0 .
+\]
+The operator $\mathcal L=R\,\partial_\omega-\frac nkR'$ annihilates $R^{n/k}$. It maps
+$O(\omega^{-k-1})$ into $O(\omega^{-2})$, and it maps $\Pi/\omega$ to a polynomial, because
+$\omega^2\mid R$ and $\omega\mid R'$. Hence $\mathcal L(\Pi/\omega)=0$, and therefore
+\[
+  \Bigl(\frac{\Pi}{\omega}\Bigr)^k=\gamma\,R^n,\qquad \gamma\in K^\times .
+\]
+As $k$ is prime and $k\nmid n$, every root of $R$ has multiplicity divisible by $k$. Since $R$ is
+monic of degree $k$, $R=(\omega+\beta)^k$, and $\omega^2\mid R$ gives $\beta=0$, $R=\omega^k$. This is
+a contradiction.
+
+So $e_i=c_i\in K$ for all $i$, and $\varphi_i=c_ih^i$ with $c_k=1$. \qed
+
+\begin{proof}[Proof of Corollary \ref{cor:k2}]
+For $k=2$, Steps 1 and 2 give $\varphi=h^2$ over an algebraic closure, and the reduction at the
+beginning of the proof gives $\varphi=c\psi^2$ over $K$.
+\end{proof}
+
+\begin{remark}\label{rem:composite}
+For composite $k$ the proof uses primality in two places: $[M_1:K(s)]\in\{1,k\}$, and the
+conclusion that $R$ is a $k$-th power. Without it the same argument shows only that $R$ is a
+proper power at every pole. For example, for $k=4$ and
+$p=s+y^2\bigl(H(s)\,y+m(s)\bigr)^2$ the polynomial $R$ is a square at every pole; such $p$ belongs
+to the family \eqref{eq:family} exactly when $H=ah^2$ and $m=bh$ with $a,b\in K$, and we do not
+know whether it admits $q$ otherwise.
+\end{remark}
+
+\section{The plane Jacobian conjecture in this setting}
+
+\begin{proposition}\label{prop:even}
+Let $p,q\in K[z,y]$ be even in $z$, and write $p=\tilde p(x,y)$, $q=\tilde q(x,y)$ with $x=z^2/2$.
+Then $(p,q)$ is a fold map if and only if $\tilde p_y\tilde q_x-\tilde p_x\tilde q_y=1$. Hence the
+plane Jacobian conjecture over $K$ is equivalent to the statement: every fold map that is even in
+$z$ is the composition of $(z,y)\mapsto(z^2/2,y)$ with a polynomial automorphism of the plane.
+\end{proposition}
+\begin{proof}
+$p_z=z\tilde p_x$ and $q_z=z\tilde q_x$, so $\{p,q\}=z(\tilde p_y\tilde q_x-\tilde p_x\tilde q_y)$.
+\end{proof}
+
+The statement fails without the word ``even''. Take $c=w^2$ and $d=\deg g\ge2$ in
+\eqref{eq:family}. On the curve $p=\lambda$, with parameter $w$, one has $s=\lambda-w^2$,
+$z=g(\lambda-w^2)/w$ and
+\[
+  q=\frac{g(\lambda-w^2)}{w}+2\int_0^wg'(\lambda-\tau^2)\,d\tau ,
+\]
+a Laurent polynomial in $w$ with lowest term $g(\lambda)/w$ and highest term of degree $2d-1$
+(its coefficient is $(-1)^{d+1}a_d/(2d-1)$, $a_d$ the leading coefficient of $g$). So over an
+algebraically closed field and for general
+$(\lambda,\mu)$ the fibre over $(p,q)=(\lambda,\mu)$ has $2d$ points, whereas a map
+$\alpha\circ(z^2/2,y)\circ\beta$ with automorphisms $\alpha,\beta$ has fibres of $2$ points.
+For $d=1$, $g=s$, the pair is $p=zy+y^2$, $q=z+2y$, and $p=(q^2-z^2)/4$: it is the standard fold
+in the coordinates $(z,q)$.
+
+\begin{proposition}\label{prop:invert}
+Let $(p,q)$ be a fold map with $p\in s+y^2K[y,s]$ and $q\in z+K[y,s]$. In the coordinates
+\[
+  t=\frac1z,\qquad \eta=-z^3y
+\]
+one has $p\in K[t,\eta]$, $q-t^{-1}\in K[t,\eta]$, $p_\eta q_t-p_tq_\eta=1$, and $t^2$ divides $p$.
+\end{proposition}
+\begin{proof}
+$s=-t^2\eta$ and $y=-t^3\eta$ are polynomials in $t,\eta$ divisible by $t^2$, and
+$ds\wedge dz=d\eta\wedge dt$. The equation $\{p,q\}=z$ is $dp\wedge dq=ds\wedge dz$.
+\end{proof}
+
+So, in the ordinary plane with coordinates $(t,\eta)$, the family \eqref{eq:family} consists of
+pairs with Jacobian determinant $1$ in which $p$ is a polynomial, $q$ is a polynomial plus the
+single term $1/t$, and the line $t=0$ is a multiple component of the fibre $p=0$. In a pair of
+polynomials with Jacobian determinant $1$, no fibre of $p$ has a multiple component. For the
+operators of \cite{M2} the same change of coordinates gives $P\in A_1(t)$ and
+$Q\in t^{-1}+A_1(t)$ with $[P,Q]=1$, where $A_1(t)=K[t]\langle\partial_t\rangle$; since the
+centralizer of $P$ in $K[t,t^{-1}]\langle\partial_t\rangle=K[z,z^{-1}]\langle\partial_z\rangle$ is
+$K[P]$ \cite[Proposition 4.1]{M2}, and $t^{-1}\notin A_1(t)+K[P]$, no element $X$ of $A_1(t)$ satisfies
+$[P,X]=1$, and these pairs give no counterexample to the Dixmier conjecture for $A_1$.
+
+\section{Checks}\label{sec:checks}
+
+For $q_0$ of degree at most $9$ in each of $y$ and $s$ the linear system \eqref{eq:D} was solved
+exactly (script \texttt{k3\_class\_linear.py}). It has a solution for the two members of the family
+that were tried, $s+2w^2+w^3$ with $w=y(1+s)$ and $s+w^2$ with $w=y(1+3s)$, and no solution in
+this range for the following six $p$ outside the family:
+\[
+\begin{gathered}
+  s+(1+s)y^2,\qquad s+y^2+(s-2)y^3,\qquad s+sy^2+y^3,\qquad s+s^2y^2+y^3,\\
+  s+y^2+(1+s)^3y^3,\qquad s+(1+s)y^2+(1+s)^3y^3 .
+\end{gathered}
+\]
+A bounded search does not prove non-existence; it is recorded as a consistency check of
+Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{Kis} D. Kiselev, \emph{A proper self-embedding of the second Weyl algebra}, preprint,
+6 December 2026, \href{https://doi.org/10.5281/zenodo.24897505}{doi:10.5281/zenodo.24897505}.
+\bibitem{Long} C. D. Long, \emph{An explicit counterexample to the rank-two Poisson conjecture}, preprint, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777}.
+\bibitem{M1} A. Maeda, \emph{Differential operators with commutator $1$ attached to a polynomial,
+fold maps of the plane, and endomorphisms of the second Weyl algebra}, preprint, version 1,
+19 December 2026, \href{https://doi.org/10.5281/zenodo.25389947}{doi:10.5281/zenodo.25389947}.
+\bibitem{M2} A. Maeda, \emph{Counterexamples to the Dixmier conjecture for the second Weyl algebra
+of arbitrarily large index}, preprint, version 2, 19 December 2026,
+\href{https://doi.org/10.5281/zenodo.25402612}{doi:10.5281/zenodo.25402612}.
+\end{thebibliography}
+
+\end{document}
