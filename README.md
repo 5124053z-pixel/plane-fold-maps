@@ -2,7 +2,7 @@
 
 Paper and a verification script.
 
-Archived on Zenodo: [doi:10.5281/zenodo.25402961](https://doi.org/10.5281/zenodo.25402961) (all versions); version 1.0.0 is doi:10.5281/zenodo.25402962.
+Archived on Zenodo: [doi:10.5281/zenodo.25402961](https://doi.org/10.5281/zenodo.25402961) (all versions); version 2.0.0 is doi:10.5281/zenodo.25407214, version 1.0.0 is doi:10.5281/zenodo.25402962.
 
 A *fold map* is a pair `p, q` of polynomials in `z, y` over a field of characteristic zero whose
 Jacobian determinant `p_y q_z − p_z q_y` equals `z`. With `s = zy`, `g = s·h(s)` and `w = y·h(s)`, the pairs
