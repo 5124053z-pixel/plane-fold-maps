@@ -11,6 +11,16 @@ Jacobian determinant `p_y q_z − p_z q_y` equals `z`. With `s = zy`, `g = s·h(
 
 are fold maps.
 
+**Prior work (added in version 2).** For constant `h` these maps are the *tangent sweeps* of plane
+curves: the map `(w, γ) ↦ (P(w) + γ, Q(w) + γw)` with `Q' = wP'`, whose Jacobian determinant is a
+constant multiple of `γ`, is the core of A. Gallagher's counterexamples to the Jacobian conjecture
+in dimension three (doi:10.5281/zenodo.21479195, building on L. Alpöge's first counterexample);
+the tangent-sweep description is due to D. E. Speyer, and S. Gao (arXiv:2608.00222) developed it
+further and extended it to higher dimensions. Version 1 of the paper did not mention this;
+version 2 adds the attribution (Introduction, "Relation to the tangent sweep"). The theorems and
+proofs are unchanged. For nonconstant `h` the maps are not tangent sweeps; we did not find them,
+or the theorem below, in these sources.
+
 **Theorem.** Let `k` be prime and `p = s + Σ_{i=2}^k φ_i(s) y^i` with `φ_k ≠ 0`. A polynomial `q`
 with Jacobian determinant `z` exists if and only if `φ_i = c_i h^i` for constants `c_i` and one
 polynomial `h`, that is, if and only if `p` is a member of the family above.
@@ -36,6 +46,7 @@ D. Kiselev, doi:10.5281/zenodo.24897505).
   for `q` of bounded degree: it finds a solution for two members of the family and none for six
   polynomials outside it. A bounded search does not prove non-existence.
 - We did not find the theorem in the literature we consulted; the search was not exhaustive.
+  (Version 1 missed the prior work on tangent sweeps described above.)
 
 The proofs and the computations were developed with the assistance of Claude (Anthropic).
 

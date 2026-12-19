@@ -19,14 +19,16 @@
 Jacobian determinant is a coordinate function}
 \author{Akihiro Maeda}
 \email{5124053z@g.hit-u.ac.jp}
-\date{19 December 2026}
+\date{19 December 2026 (version 2)}
 
 \begin{document}
 
 \begin{abstract}
 Let $K$ be a field of characteristic zero. We study pairs $p,q\in K[z,y]$ whose Jacobian
-determinant is the coordinate function $z$. A family of such pairs, $p=zy+c(w)$ with
-$w=y\,h(zy)$, underlies the counterexamples to the Dixmier conjecture for the second Weyl algebra
+determinant is the coordinate function $z$. The basic examples are the tangent sweeps of plane
+curves of Gallagher \cite{Ga} and Speyer \cite{Sp}, which underlie the counterexamples to the
+Jacobian conjecture in dimension three. A larger family of such pairs, $p=zy+c(w)$ with
+$w=y\,h(zy)$, which contains the tangent sweeps as the case of constant $h$, underlies the counterexamples to the Dixmier conjecture for the second Weyl algebra
 of \cite{M2} and polynomial symplectic maps of $\mathbb A^4$ that are not automorphisms. We show that this family is complete
 in the following class: if $p=zy+\sum_{i=2}^k\varphi_i(zy)\,y^i$ and $k$ is prime, then a
 polynomial $q$ with $\Jac(p,q)=z$ exists if and only if $\varphi_i=c_ih^i$ for constants $c_i$ and
@@ -63,6 +65,40 @@ of Long's symplectic map of $\mathbb A^4$ \cite{Long}; see \cite[Section~9]{M1},
 map satisfying three conditions is lifted to a polynomial symplectic map of $\mathbb A^4$ that is
 not an automorphism.
 
+\subsection*{Relation to the tangent sweep}
+For $h=1$ the family \eqref{eq:family} is known. In this case $w=y$ and
+\[
+  q=z+P(y),\qquad p=zy+c(y),\qquad P(y)=\int_0^y\frac{c'(\tau)}{\tau}\,d\tau,\quad c'=yP' ,
+\]
+which is the map $(w,\gamma)\mapsto(P(w)+\gamma,\ Q(w)+\gamma w)$ with $Q'=wP'$, at $w=y$,
+$\gamma=z$, $Q=c$. Gallagher \cite{Ga} used this map, with the identity that its Jacobian
+determinant is a constant multiple of $\gamma$, as the core of an infinite family of
+counterexamples to the Jacobian conjecture in dimension three, building on the first
+counterexample of Alp\"oge; he also showed that the fibre over $(P_0,Q_0)$ is the set of roots
+of a polynomial (his ``inverse equation'') and that $\gamma$ is a constant multiple of the
+derivative of that polynomial at the root; his research notes \cite{GaN} already describe the
+fibre as the set of tangent lines of the curve through the target point. Speyer \cite{Sp} explained the map as the \emph{tangent
+sweep} of the plane curve $w\mapsto(P(w),Q(w))$: for fixed $w$ the image of $\gamma$ is the tangent
+line of the curve at that point; he pointed out that this gives polynomial maps of the plane with
+Jacobian determinant a linear form and of every degree at least $2$. Gao \cite{Gao} developed this
+picture further (the discriminant of the inverse equation is the envelope of the tangent lines)
+and extended the constructions to higher dimensions. So polynomial maps of the plane whose Jacobian determinant is a coordinate, the members of
+\eqref{eq:family} with constant $h$, and the description of their fibres are due to these authors.
+The first version of this note did not mention this; the present version corrects the omission.
+
+For nonconstant $h$ the family is not a tangent sweep: in the coordinates $(s,w)$ one has
+$p=s+c(w)$ and $q=g(s)/w+r(w,s+c(w))$ with $r(w,p)=\int_0^w\frac{c'(\tau)}{\tau}g'(p-c(\tau))\,d\tau$,
+so for fixed $w\ne0$ the image of $s$ is a curve of degree $\deg g$, a line only if $\deg g=1$.
+We have not found these maps, or a classification statement such as Theorem~\ref{thm:main}, in
+\cite{Ga,GaN,Sp,Gao}. The inverse equation extends to the whole family: with
+\[
+  F_{P_0,Q_0}(W)=g\bigl(P_0-c(W)\bigr)-W\,Q_0+W\,r(W,P_0)
+\]
+one has $F_{p,q}(w)=0$ and $F_{p,q}'(w)=-z$. Indeed $s=p-c(w)$ and $z=g(s)/w$ give
+$q-r(w,p)=g(p-c(w))/w$, which is the first equation; and
+$W\,\partial_Wr(W,P_0)=c'(W)\,g'(P_0-c(W))$ gives $F_{P_0,Q_0}'(W)=-Q_0+r(W,P_0)$, which at
+$W=w$, $(P_0,Q_0)=(p,q)$ equals $-g(s)/w=-z$.
+
 The question of this note is whether there are other fold maps. Since a fold map can be composed
 with any polynomial map of the target plane with Jacobian determinant $1$, a classification of all
 fold maps contains the plane Jacobian conjecture. We therefore restrict the shape of $p$.
@@ -90,7 +126,8 @@ second term of $P$ is not a choice: at the classical level it is forced by the e
 
 \subsection*{Status}
 The proofs below are written proofs. They have not been formalized and have not been read by a
-specialist. Non-existence of $q$ was confirmed by exact linear algebra, for $q$ of bounded degree
+specialist. Version 2 adds the subsection on the tangent sweep and the references
+\cite{Ga,Sp,Gao}; the theorems and their proofs are unchanged. Non-existence of $q$ was confirmed by exact linear algebra, for $q$ of bounded degree
 only, in the examples listed in Section~\ref{sec:checks}.
 
 \section{The family}
@@ -333,6 +370,13 @@ A bounded search does not prove non-existence; it is recorded as a consistency c
 Theorem~\ref{thm:main}.
 
 \begin{thebibliography}{9}
+\bibitem{Ga} A. Gallagher, \emph{An infinite family of counterexamples to the Jacobian Conjecture
+in dimension three: every generic fiber degree $n\ge3$ occurs}, preprint, 20 July 2026,
+\href{https://doi.org/10.5281/zenodo.21479195}{doi:10.5281/zenodo.21479195}.
+\bibitem{GaN} A. Gallagher, \emph{Weighted lifts from the Jacobian counterexample}, research note
+dated 20 July 2026, file \texttt{RESEARCH.md} in \url{https://github.com/algal/jacobianfun}.
+\bibitem{Gao} S. Gao, \emph{Counterexamples to the Jacobian conjecture in dimensions greater than
+two}, preprint, \href{https://arxiv.org/abs/2608.00222}{arXiv:2608.00222}.
 \bibitem{Kis} D. Kiselev, \emph{A proper self-embedding of the second Weyl algebra}, preprint,
 6 December 2026, \href{https://doi.org/10.5281/zenodo.24897505}{doi:10.5281/zenodo.24897505}.
 \bibitem{Long} C. D. Long, \emph{An explicit counterexample to the rank-two Poisson conjecture}, preprint, \href{https://arxiv.org/abs/2608.23777}{arXiv:2608.23777}.
@@ -342,6 +386,9 @@ fold maps of the plane, and endomorphisms of the second Weyl algebra}, preprint,
 \bibitem{M2} A. Maeda, \emph{Counterexamples to the Dixmier conjecture for the second Weyl algebra
 of arbitrarily large index}, preprint, version 2, 19 December 2026,
 \href{https://doi.org/10.5281/zenodo.25402612}{doi:10.5281/zenodo.25402612}.
+\bibitem{Sp} D. E. Speyer, \emph{The geometry and structure of Gallagher's counterexamples to the
+Jacobian conjecture}, note, 23 July 2026,
+\url{https://sbseminar.wordpress.com/wp-content/uploads/2026/07/jacobiantangentsweep.pdf}.
 \end{thebibliography}
 
 \end{document}
